@@ -2,7 +2,7 @@
 
 _Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold._
 
-Ce paquet relie un site Joomla 4.4 ou 5 à [Pathly](https://pathlyhq.com). English version: [README.md](README.md).
+Ce paquet relie un site Joomla 4.4 ou 5 à [Pathly](https://pathlyhq.com?utm_source=github&utm_campaign=pathly-joomla). English version: [README.md](README.md).
 
 - **Ping** sur la page d'accueil du site, créé dès que la clé d'API est enregistrée. Si un Ping surveille déjà la même adresse, le paquet s'y rattache, sans doublon.
 - **Flow préparé par Lumi**, l'assistant Flow de Pathly. Lumi reconnaît Joomla et a des modèles pour le formulaire de contact et la connexion. Chaque Flow proposé est rejoué une fois avant de vous être montré, et vous choisissez celui à garder en un clic.
