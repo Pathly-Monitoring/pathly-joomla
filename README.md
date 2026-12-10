@@ -1,5 +1,9 @@
 # Pathly for Joomla
 
+[![Checkout verified by Pathly](https://pathlyhq.com/api/v1/badge/pathlyhq.com.svg)](https://pathlyhq.com/en?src=badge&utm_source=github-readme&utm_medium=readme&utm_campaign=pathly-joomla)
+
+**See also:** [AttackScout](https://attackscout.com/?utm_source=github-readme&utm_medium=readme&utm_campaign=pathly-joomla), a free external security audit of any website.
+
 _Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold._
 
 This package connects a Joomla 4.4 or 5 site to [Pathly](https://pathlyhq.com?utm_source=github&utm_campaign=pathly-joomla). Version française : [README.fr.md](README.fr.md).
