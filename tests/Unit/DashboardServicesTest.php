@@ -62,10 +62,12 @@ final class DashboardServicesTest extends TestCase
             ->on('GET /v1/scenarios/ping-1', 200, ['name' => 'Ping · example.test', 'lastStatus' => 'ok'])
             ->on('GET /v1/scenarios/flow-1', 200, ['name' => 'Flow · example.test', 'lastStatus' => 'fail'])
             ->on('GET /v1/runs', 200, ['items' => [['id' => 'r0', 'status' => 'ok'], ['status' => 'fail'], ['id' => 'r1', 'status' => 'fail', 'created_at' => 'list']]])
-            ->on('GET /v1/runs/r1', 200, ['created_at' => '2026-11-02T10:00:00Z', 'message' => 'Bouton introuvable', 'screenshotUrl' => 'https://api.pathlyhq.com/public/run-shot/t']);
+            ->on('GET /v1/runs/r1', 200, ['created_at' => '2026-11-02T10:00:00Z', 'message' => 'Bouton introuvable', 'screenshotUrl' => 'https://api.pathlyhq.com/public/run-shot/t'])
+            ->on('GET /v1/sites/www.example.test/proposals', 200, ['items' => [['id' => 'a'], ['id' => 'b'], ['id' => 'c']]]);
         $d = $this->dashboard($p, $t);
 
         $view = $d->view();
+        $this->assertSame([1, 2, 3], [$view['problems'], $view['passed'], $view['proposals']]);
 
         $this->assertTrue($view['connected']);
         $this->assertSame('Studio', $view['organization']);

@@ -113,6 +113,21 @@ final class SystemPluginTest extends TestCase
         $this->assertSame($this->platform, Services::joomla()->platform, 'the new services serve the rest of the request');
     }
 
+    public function testConnectionAsksForTheOwnershipTag(): void
+    {
+        $this->platform->withKey();
+        $this->transport
+            ->on('GET /v1/account', 200, ['organization' => ['name' => 'Studio']])
+            ->on('GET /v1/scenarios', 200, ['items' => [['id' => 'p1', 'type' => 'http', 'url' => 'https://www.example.test']]])
+            ->on('GET /v1/sites/www.example.test/ownership-proof', 200, ['content' => 'mockTokenAbcDef0123456789']);
+        $this->plugin->onExtensionAfterSave(new Event('onExtensionAfterSave', ['com_plugins.plugin', self::table([]), false]));
+        $this->assertSame('mockTokenAbcDef0123456789', $this->platform->state['proof']['content']);
+
+        $this->platform->site_client = true;
+        $this->plugin->onBeforeCompileHead(new Event('onBeforeCompileHead', []));
+        $this->assertSame(['pathly-site-verification' => 'mockTokenAbcDef0123456789'], $this->platform->meta);
+    }
+
     public function testUpdatesAskForAReplay(): void
     {
         $this->platform->connected(['flow_id' => 'f1']);
@@ -124,7 +139,10 @@ final class SystemPluginTest extends TestCase
         $this->assertCount(1, $this->platform->deferred, 'one replay for the request');
 
         $this->platform->runDeferred();
-        $this->assertSame(['POST /v1/scenarios/f1/run'], $this->transport->routes());
+        $this->assertSame(
+            ['POST /v1/sites/www.example.test/deployed', 'POST /v1/scenarios/f1/run'],
+            $this->transport->routes()
+        );
         $this->assertSame('extension', $this->platform->state['last_replay_reason']);
     }
 

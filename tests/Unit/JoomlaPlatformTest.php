@@ -158,6 +158,17 @@ final class JoomlaPlatformTest extends TestCase
         $this->assertFalse($p->canConfigure());
     }
 
+    public function testSiteHostAndHeadMeta(): void
+    {
+        $p = new JoomlaPlatform();
+        $this->assertSame('www.example.test', $p->siteHost());
+        $this->assertFalse($p->isSite());
+        $this->app->client = 'site';
+        $this->assertTrue($p->isSite());
+        $p->addHeadMeta('pathly-site-verification', 'tok');
+        $this->assertSame(['pathly-site-verification' => 'tok'], $this->app->getDocument()->meta);
+    }
+
     public function testNotifyAndRedirect(): void
     {
         $p = new JoomlaPlatform();

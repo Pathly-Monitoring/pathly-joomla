@@ -138,6 +138,27 @@ final class FakePlatform implements Platform
         $this->deferred = [];
     }
 
+    public $site_client = false;
+
+    public $meta = [];
+
+    public function siteHost(): string
+    {
+        $host = parse_url($this->site, PHP_URL_HOST);
+
+        return \is_string($host) ? strtolower($host) : '';
+    }
+
+    public function isSite(): bool
+    {
+        return $this->site_client;
+    }
+
+    public function addHeadMeta(string $name, string $content): void
+    {
+        $this->meta[$name] = $content;
+    }
+
     public function isAdministrator(): bool
     {
         return $this->admin;

@@ -54,6 +54,7 @@ $link = static function (string $url, string $label) use ($e, $t): string {
     <p class="mb-0"><?php echo $t('PLUGIN_OFF'); ?></p>
 <?php elseif (!$pathly['configured']) : ?>
     <p><?php echo $t('INTRO'); ?></p>
+    <p class="small text-muted"><?php echo $t('PRICING'); ?></p>
     <a class="btn btn-primary btn-sm me-1" href="<?php echo $e($pathly['signupUrl']); ?>" target="_blank" rel="noopener"><?php echo $t('SIGNUP'); ?></a>
     <a class="btn btn-outline-secondary btn-sm" href="<?php echo $e($pathly['settingsUrl']); ?>"><?php echo $t('PASTE_KEY'); ?></a>
 <?php elseif (!$pathly['connected']) : ?>
@@ -75,6 +76,27 @@ $link = static function (string $url, string $label) use ($e, $t): string {
     <?php if ($pathly['error']) : ?>
         <div class="alert alert-warning"><?php echo $notice($pathly['error']); ?></div>
     <?php endif; ?>
+
+    <?php
+    $problems = (int) ($pathly['problems'] ?? 0);
+    if ($problems > 0) {
+        $headline      = $problems === 1 ? $t('HEADLINE_PROBLEM', $problems) : $t('HEADLINE_PROBLEMS', $problems);
+        $headlineClass = 'text-danger';
+    } elseif (empty($pathly['ping']) && empty($pathly['flow'])) {
+        $headline      = $t('HEADLINE_WAITING');
+        $headlineClass = 'text-muted';
+    } else {
+        $headline      = $t('HEADLINE_OK');
+        $headlineClass = 'text-success';
+    }
+    $passed    = (int) ($pathly['passed'] ?? 0);
+    $proposals = (int) ($pathly['proposals'] ?? 0);
+    ?>
+    <p class="fs-5 fw-bold mb-1 <?php echo $e($headlineClass); ?>"><?php echo $headline; ?></p>
+    <p class="text-muted mb-2">
+        <?php echo $passed === 1 ? $t('TESTS_PASSED_1', $passed) : $t('TESTS_PASSED', $passed); ?>
+        · <?php echo $proposals === 1 ? $t('PROPOSALS_1', $proposals) : $t('PROPOSALS', $proposals); ?>
+    </p>
 
     <table class="table table-sm mb-2">
         <tbody>
@@ -161,7 +183,8 @@ $link = static function (string $url, string $label) use ($e, $t): string {
         <p class="small text-muted mb-2"><?php echo $t('LAST_REPLAY', HTMLHelper::date('@' . $pathly['lastReplayAt'], Text::_('DATE_FORMAT_LC2'))); ?></p>
     <?php endif; ?>
 
-    <?php echo $button('run', 'RUN_NOW'); ?>
+    <p class="small text-muted mb-1"><?php echo $t('PRICING'); ?></p>
+    <?php echo $button('run', 'UPDATED_BUTTON', 'btn-primary'); ?>
     <?php echo $button('refresh', 'REFRESH'); ?>
     <a class="btn btn-sm btn-outline-primary mb-1" href="<?php echo $e($pathly['appUrl']); ?>" target="_blank" rel="noopener"><?php echo $t('OPEN_PATHLY'); ?></a>
     <a class="btn btn-sm btn-link mb-1" href="<?php echo $e($pathly['settingsUrl']); ?>"><?php echo $t('SETTINGS'); ?></a>

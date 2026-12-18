@@ -132,7 +132,52 @@ final class Dashboard
         $view['failure'] = $this->lastFailure($view['flow']) ?? $this->lastFailure($view['ping']);
         $view['trial']   = $this->lumi->view();
 
+        $view['problems']  = 0;
+        foreach ([$view['ping'], $view['flow']] as $scenario) {
+            if ($scenario !== null && !\in_array($scenario['status'], ['ok', 'pending'], true)) {
+                ++$view['problems'];
+            }
+        }
+        $view['passed']    = $this->countPassed($view['ping']) + $this->countPassed($view['flow']);
+        $view['proposals'] = $this->countProposals();
+
         return $view;
+    }
+
+    /**
+     * Tests passed in the last runs of a scenario.
+     *
+     * @param array{id: string}|null $scenario
+     *
+     * @throws ApiException
+     */
+    private function countPassed(?array $scenario): int
+    {
+        if ($scenario === null) {
+            return 0;
+        }
+        $passed = 0;
+        foreach ((array) ($this->client->listRuns($scenario['id'])['items'] ?? []) as $run) {
+            if (($run['status'] ?? '') === 'ok') {
+                ++$passed;
+            }
+        }
+
+        return $passed;
+    }
+
+    /** Scenarios proposed by Pathly. A route not deployed yet (404) counts for none. */
+    private function countProposals(): int
+    {
+        try {
+            $answer = $this->client->proposals($this->platform->siteHost());
+        } catch (ApiException $e) {
+            return 0;
+        } catch (\InvalidArgumentException $e) {
+            return 0;
+        }
+
+        return \count((array) ($answer['items'] ?? []));
     }
 
     /**
