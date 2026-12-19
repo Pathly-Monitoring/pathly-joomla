@@ -3,7 +3,7 @@
 <updates>
     <update>
         <name>Pathly</name>
-        <description>Pathly for Joomla: Ping, Flow prepared by Lumi, replay after updates.</description>
+        <description>Pathly for Joomla: Ping, Flow prepared by Pathly, replay after updates.</description>
         <element>pkg_pathly</element>
         <type>package</type>
         <client>site</client>
