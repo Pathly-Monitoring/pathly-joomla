@@ -67,7 +67,7 @@ GPL-2.0-or-later. Voir [LICENSE](LICENSE).
 
 ## V7
 
-- **Preuve de propriété en 1 clic** : à l'enregistrement de la clé, le plugin système pose `<meta name="pathly-site-verification">` dans le head des pages publiques (`GET /v1/sites/{site}/ownership-proof`).
+- **Preuve de propriété en 1 clic** : à l'enregistrement de la clé, le plugin système pose `<meta name="pathly-verification">` dans le head des pages publiques (`GET /v1/sites/{site}/ownership-proof`).
 - **Encart du tableau de bord** : « Tout va bien » ou « 1 problème sur votre panier », tests réussis et propositions (`GET /v1/sites/{site}/proposals`).
 - **Signal « J'ai mis à jour »** : automatique après une mise à jour d'extension ou de Joomla, et bouton « Je viens de mettre à jour mon site » (`POST /v1/sites/{site}/deployed`).
 - **Langues** : en-GB, fr-FR, es-ES, de-DE, it-IT et pt-BR. `tests/Unit/LanguagesTest.php` échoue si une clé manque.

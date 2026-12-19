@@ -125,7 +125,7 @@ final class SystemPluginTest extends TestCase
 
         $this->platform->site_client = true;
         $this->plugin->onBeforeCompileHead(new Event('onBeforeCompileHead', []));
-        $this->assertSame(['pathly-site-verification' => 'mockTokenAbcDef0123456789'], $this->platform->meta);
+        $this->assertSame(['pathly-verification' => 'mockTokenAbcDef0123456789'], $this->platform->meta);
     }
 
     public function testUpdatesAskForAReplay(): void

@@ -23,7 +23,7 @@ use Pathly\Plugin\System\Pathly\Api\Client;
 final class Proof
 {
     /** Name of the tag when Pathly does not give one. */
-    public const DEFAULT_NAME = 'pathly-site-verification';
+    public const DEFAULT_NAME = 'pathly-verification';
 
     /** Retry a missing tag at most once an hour. */
     public const RETRY_SEC = 3600;

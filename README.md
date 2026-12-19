@@ -81,7 +81,7 @@ GPL-2.0-or-later. See [LICENSE](LICENSE).
 
 ## V7
 
-- **One-click proof of ownership**: when the key is saved, the system plugin prints `<meta name="pathly-site-verification">` in the head of the public pages (`GET /v1/sites/{site}/ownership-proof`).
+- **One-click proof of ownership**: when the key is saved, the system plugin prints `<meta name="pathly-verification">` in the head of the public pages (`GET /v1/sites/{site}/ownership-proof`).
 - **Dashboard box**: "All good" or "1 problem on your cart", tests passed and proposals (`GET /v1/sites/{site}/proposals`).
 - **"I updated" signal**: automatic after an extension or Joomla update, and a manual button "I just updated my site" (`POST /v1/sites/{site}/deployed`).
 - **Languages**: en-GB, fr-FR, es-ES, de-DE, it-IT and pt-BR. `tests/Unit/LanguagesTest.php` fails on a missing key.
