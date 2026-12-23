@@ -13,7 +13,7 @@ This package connects a Joomla 4.4 or 5 site to [Pathly](https://pathlyhq.com?ut
 ## Requirements
 
 - Joomla 4.4 (PHP 7.4 or later) or Joomla 5 (PHP 8.1 or later).
-- A Pathly account. The Solo plan is free, without time limit: [create an account](https://pathlyhq.com/en/login?mode=signup&ref=joomla&utm_source=joomla&utm_medium=module).
+- A Pathly account. 14-day free trial, without a card, then from €7 per scenario per month excl. VAT. 50 Ping are free: [create an account](https://pathlyhq.com/en/login?mode=signup&ref=joomla&utm_source=joomla&utm_medium=module).
 - A site reachable from the internet. A site in maintenance mode, behind a password or on a local address cannot be watched.
 
 ## Install
