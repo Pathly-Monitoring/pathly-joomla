@@ -17,6 +17,26 @@ final class ClientTest extends TestCase
         return new Client($t, self::KEY, 'pathly-joomla/0.1.0 Joomla/5.2.1');
     }
 
+    public function testV7RoutesUseTheSiteDomain(): void
+    {
+        $t = (new FakeTransport())
+            ->on('GET /v1/sites/shop.example/ownership-proof', 200, ['content' => 'x'])
+            ->on('POST /v1/sites/shop.example/deployed', 202, [])
+            ->on('GET /v1/sites/shop.example/proposals', 200, ['items' => []])
+            ->on('GET /v1/sites/shop.example/status', 200, []);
+        $c = $this->client($t);
+        $this->assertSame('x', $c->ownershipProof('Shop.Example')['content']);
+        $c->deployed('shop.example', 'manual');
+        $c->proposals('shop.example');
+        $c->siteStatus('shop.example');
+        $this->assertSame(
+            ['url' => 'https://shop.example', 'source' => 'joomla', 'reason' => 'manual'],
+            $t->requests[1]['body']
+        );
+        $this->expectException(\InvalidArgumentException::class);
+        $c->proposals('shop.example/../account');
+    }
+
     public function testEveryRouteOfTheContract(): void
     {
         $t = (new FakeTransport())

@@ -39,10 +39,38 @@ final class ReplayBadgeTest extends TestCase
         $this->assertSame([], $t->requests, 'nothing is sent before the end of the request');
 
         $p->runDeferred();
-        $this->assertSame(['POST /v1/scenarios/flow-1/run'], $t->routes());
+        $this->assertSame(['POST /v1/sites/www.example.test/deployed', 'POST /v1/scenarios/flow-1/run'], $t->routes());
+        $this->assertSame(['url' => 'https://www.example.test', 'source' => 'joomla', 'reason' => 'update_extension'], $t->requests[0]['body']);
         $this->assertSame(1_800_000_000, $p->state['last_replay_at']);
         $this->assertSame('extension', $p->state['last_replay_reason']);
         $this->assertTrue($r->request('core'), 'a later request asks again');
+    }
+
+    public function testTheSignalCarriesTheReasonAndNeverBlocksTheReplay(): void
+    {
+        $p = (new FakePlatform())->connected();
+        $t = (new FakeTransport())
+            ->on('POST /v1/sites/www.example.test/deployed', 202, ['queued' => true])
+            ->on('POST /v1/scenarios/ping-1/run', 200, []);
+        $r = new Replay($p, $this->client($t));
+        $r->flush('core');
+        $r->flush('manual');
+        $this->assertSame('update_core', $t->requests[0]['body']['reason']);
+        $this->assertSame('manual', $t->requests[2]['body']['reason']);
+        $this->assertSame(1_800_000_000, $p->state['last_deploy_at']);
+
+        $p = (new FakePlatform())->connected();
+        $t = (new FakeTransport())
+            ->on('POST /v1/sites/www.example.test/deployed', 401, ['error' => 'key'])
+            ->on('POST /v1/scenarios/ping-1/run', 200, []);
+        $this->assertSame('PLG_SYSTEM_PATHLY_REPLAY_QUEUED', (new Replay($p, $this->client($t)))->flush('core')[0]['key']);
+        $this->assertArrayNotHasKey('last_deploy_at', $p->state);
+
+        $p       = (new FakePlatform())->connected();
+        $p->site = 'not a url';
+        $t       = (new FakeTransport())->on('POST /v1/scenarios/ping-1/run', 200, []);
+        (new Replay($p, $this->client($t)))->flush('core');
+        $this->assertSame(['POST /v1/scenarios/ping-1/run'], $t->routes(), 'no domain, no signal');
     }
 
     public function testReplaysThePingWithoutFlow(): void

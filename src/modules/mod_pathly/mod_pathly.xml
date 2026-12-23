@@ -7,7 +7,7 @@
     <license>GNU General Public License version 2 or later; see LICENSE</license>
     <authorEmail>contact@pathlyhq.com</authorEmail>
     <authorUrl>https://pathlyhq.com</authorUrl>
-    <version>0.1.0</version><!-- x-release-please-version -->
+    <version>0.2.0</version><!-- x-release-please-version -->
     <description>MOD_PATHLY_XML_DESCRIPTION</description>
     <namespace path="src">Pathly\Module\Pathly</namespace>
     <files>

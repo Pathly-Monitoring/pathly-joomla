@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 (2026-12-22)
+
+### Évolutions
+
+* Preuve de propriété en 1 clic : balise `<meta name="pathly-verification">` posée à la connexion.
+* Signal « J'ai mis en ligne » (`POST /v1/sites/{site}/deployed`) et état du site avec les propositions de Pathly dans le tableau de bord du CMS.
+* Textes en 6 langues (fr, en, es, de, it, pt-BR).
+
 ## 0.1.0 (2026-11-03)
 
 

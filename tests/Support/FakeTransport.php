@@ -48,6 +48,10 @@ final class FakeTransport implements Transport
         ];
         $path  = (string) parse_url($url, PHP_URL_PATH);
         $route = $method . ' ' . $path;
+        if (empty($this->answers[$route]) && strpos($path, '/v1/sites/') === 0) {
+            // V7 routes not deployed yet: the API answers 404.
+            return new Response(404, '{"error":"Not found"}', []);
+        }
         if (empty($this->answers[$route])) {
             throw new \LogicException('No answer for ' . $route);
         }

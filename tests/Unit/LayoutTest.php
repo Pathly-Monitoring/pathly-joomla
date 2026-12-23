@@ -148,4 +148,26 @@ final class LayoutTest extends TestCase
         $this->assertStringNotContainsString('<img', $html);
         $this->assertStringNotContainsString('<br>', $html);
     }
+
+    public function testHeadlineTestsAndProposals(): void
+    {
+        $html = self::render('ok', self::connected(['problems' => 1, 'passed' => 1, 'proposals' => 2]));
+        $this->assertStringContainsString('MOD_PATHLY_HEADLINE_PROBLEM|1', $html);
+        $this->assertStringContainsString('MOD_PATHLY_TESTS_PASSED_1|1', $html);
+        $this->assertStringContainsString('MOD_PATHLY_PROPOSALS|2', $html);
+        $this->assertStringContainsString('value="run"', $html);
+        $this->assertStringContainsString('MOD_PATHLY_UPDATED_BUTTON', $html);
+        $this->assertStringContainsString('MOD_PATHLY_PRICING', $html);
+
+        $html = self::render('ok', self::connected(['problems' => 3, 'passed' => 0, 'proposals' => 1]));
+        $this->assertStringContainsString('MOD_PATHLY_HEADLINE_PROBLEMS|3', $html);
+        $this->assertStringContainsString('MOD_PATHLY_TESTS_PASSED|0', $html);
+        $this->assertStringContainsString('MOD_PATHLY_PROPOSALS_1|1', $html);
+
+        $html = self::render('ok', self::connected(['problems' => 0, 'ping' => ['id' => 'p', 'name' => 'Ping', 'status' => 'ok', 'url' => 'https://pathlyhq.com/monitors/p']]));
+        $this->assertStringContainsString('MOD_PATHLY_HEADLINE_OK', $html);
+
+        $html = self::render('ok', self::connected(['ping' => null, 'flow' => null]));
+        $this->assertStringContainsString('MOD_PATHLY_HEADLINE_WAITING', $html);
+    }
 }
