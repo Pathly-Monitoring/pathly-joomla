@@ -13,7 +13,7 @@ Ce paquet relie un site Joomla 4.4 ou 5 à [Pathly](https://pathlyhq.com?utm_sou
 ## Prérequis
 
 - Joomla 4.4 (PHP 7.4 ou plus) ou Joomla 5 (PHP 8.1 ou plus).
-- Un compte Pathly. L'offre Solo est gratuite, sans limite de durée : [créer un compte](https://pathlyhq.com/fr/login?mode=signup&ref=joomla&utm_source=joomla&utm_medium=module).
+- Un compte Pathly. Essai gratuit de 14 jours, sans carte, puis dès 7 € HT par scénario et par mois. 50 Ping gratuits : [créer un compte](https://pathlyhq.com/fr/login?mode=signup&ref=joomla&utm_source=joomla&utm_medium=module).
 - Un site joignable depuis Internet. Un site hors ligne, protégé par un mot de passe ou sur une adresse locale ne peut pas être surveillé.
 
 ## Installer
