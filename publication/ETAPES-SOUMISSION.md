@@ -51,7 +51,7 @@ Le JED (Joomla Extensions Directory, https://extensions.joomla.org) ne garde qu'
 |---|---|
 | `screenshots/1-dashboard-connect.png` | Encart avant la clé : lien « Create a free account » ou clé |
 | `screenshots/2-settings.png` | Réglages du plugin : clé enregistrée, jamais réaffichée, badge |
-| `screenshots/3-dashboard-lumi.png` | Lumi a rejoué deux Flow, l'administrateur en enregistre un |
+| `screenshots/3-dashboard-lumi.png` | Pathly a rejoué deux Flow, l'administrateur en enregistre un |
 | `screenshots/4-dashboard-failure.png` | Ping OK, Flow en échec, dernier échec avec sa capture |
 | `screenshots/5-badge.png` | Badge `{pathly-badge}` dans un article |
 | `assets/icon-512.png`, `assets/logo.svg` | Icône |

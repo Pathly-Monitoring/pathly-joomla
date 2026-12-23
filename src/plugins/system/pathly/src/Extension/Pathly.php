@@ -39,6 +39,7 @@ final class Pathly extends CMSPlugin implements SubscriberInterface
             'onExtensionAfterUpdate'  => 'onExtensionAfterUpdate',
             'onExtensionAfterInstall' => 'onExtensionAfterInstall',
             'onJoomlaAfterUpdate'     => 'onJoomlaAfterUpdate',
+            'onBeforeCompileHead'     => 'onBeforeCompileHead',
             'onAjaxPathly'            => 'onAjaxPathly',
         ];
     }
@@ -76,6 +77,12 @@ final class Pathly extends CMSPlugin implements SubscriberInterface
         // The key may have changed: build the services again.
         $this->services = $this->services()->reload();
         $this->services->platform->notify($this->services->connect());
+    }
+
+    /** Prints the verification tag of Pathly in the head of the public pages. */
+    public function onBeforeCompileHead(EventInterface $event): void
+    {
+        $this->services()->proof->apply();
     }
 
     /** An extension was updated (Joomla update manager). */

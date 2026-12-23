@@ -10,7 +10,7 @@
     <authorUrl>https://pathlyhq.com</authorUrl>
     <packager>Pathly</packager>
     <packagerurl>https://pathlyhq.com</packagerurl>
-    <version>0.1.0</version><!-- x-release-please-version -->
+    <version>0.2.0</version><!-- x-release-please-version -->
     <description>PKG_PATHLY_XML_DESCRIPTION</description>
     <scriptfile>script.php</scriptfile>
     <blockChildUninstall>true</blockChildUninstall>
@@ -24,6 +24,8 @@
         <language tag="fr-FR">fr-FR/pkg_pathly.sys.ini</language>
         <language tag="es-ES">es-ES/pkg_pathly.sys.ini</language>
         <language tag="de-DE">de-DE/pkg_pathly.sys.ini</language>
+        <language tag="it-IT">it-IT/pkg_pathly.sys.ini</language>
+        <language tag="pt-BR">pt-BR/pkg_pathly.sys.ini</language>
     </languages>
     <updateservers>
         <server type="extension" priority="1" name="Pathly">https://raw.githubusercontent.com/Pathly-Monitoring/pathly-joomla/main/updates/pkg_pathly.xml</server>

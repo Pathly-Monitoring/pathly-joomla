@@ -43,6 +43,9 @@ final class Services
     /** @var Dashboard */
     public $dashboard;
 
+    /** @var Proof */
+    public $proof;
+
     /** @var Transport */
     private $transport;
 
@@ -59,6 +62,7 @@ final class Services
         $this->replay     = new Replay($platform, $client);
         $this->badge      = new Badge($platform, $client);
         $this->dashboard  = new Dashboard($platform, $client, $this->lumi);
+        $this->proof      = new Proof($platform, $client);
     }
 
     /** Services of the running site, built once per request. */
@@ -98,6 +102,9 @@ final class Services
     {
         $notices = $this->connection->connect();
         $notices = array_merge($notices, $this->badge->sync());
+        if ($this->connection->hasKey() && !empty($this->platform->state()['connected'])) {
+            $this->proof->sync();
+        }
         $this->dashboard->clear();
 
         return $notices;

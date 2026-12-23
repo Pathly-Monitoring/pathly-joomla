@@ -133,6 +133,16 @@ final class FakeLanguage
     }
 }
 
+final class FakeDocument
+{
+    public $meta = [];
+
+    public function setMetaData($name, $content)
+    {
+        $this->meta[$name] = $content;
+    }
+}
+
 final class FakeApp
 {
     public $client = 'administrator';
@@ -160,6 +170,13 @@ final class FakeApp
     public function isClient($name)
     {
         return $name === $this->client;
+    }
+
+    public $document;
+
+    public function getDocument()
+    {
+        return $this->document ?? ($this->document = new FakeDocument());
     }
 
     public function getIdentity()

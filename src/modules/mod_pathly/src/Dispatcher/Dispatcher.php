@@ -18,7 +18,7 @@ use Pathly\Plugin\System\Pathly\Service\Services;
 
 /**
  * Dashboard box of the administrator: state of the Ping and of the Flow, last
- * failure, plan and quotas, Lumi. Shown to Super Users only.
+ * failure, plan and quotas, the AI test agent. Shown to Super Users only.
  */
 class Dispatcher extends AbstractModuleDispatcher
 {
