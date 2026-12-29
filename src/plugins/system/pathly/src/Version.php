@@ -16,5 +16,5 @@ namespace Pathly\Plugin\System\Pathly;
  */
 final class Version
 {
-    public const VERSION = '0.2.0'; // x-release-please-version
+    public const VERSION = '0.3.0'; // x-release-please-version
 }

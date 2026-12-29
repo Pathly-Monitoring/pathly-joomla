@@ -7,10 +7,10 @@
         <element>pkg_pathly</element>
         <type>package</type>
         <client>site</client>
-        <version>0.2.0</version><!-- x-release-please-version -->
+        <version>0.3.0</version><!-- x-release-please-version -->
         <infourl title="Pathly">https://github.com/Pathly-Monitoring/pathly-joomla/releases</infourl>
         <downloads>
-            <downloadurl type="full" format="zip">https://github.com/Pathly-Monitoring/pathly-joomla/releases/download/v0.2.0/pkg_pathly-0.2.0.zip</downloadurl><!-- x-release-please-version -->
+            <downloadurl type="full" format="zip">https://github.com/Pathly-Monitoring/pathly-joomla/releases/download/v0.3.0/pkg_pathly-0.2.0.zip</downloadurl><!-- x-release-please-version -->
         </downloads>
         <maintainer>Pathly</maintainer>
         <maintainerurl>https://pathlyhq.com</maintainerurl>

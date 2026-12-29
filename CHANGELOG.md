@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.0](https://github.com/Pathly-Monitoring/pathly-joomla/compare/v0.2.0...v0.3.0) (2026-12-29)
+
+
+### Features
+
+* module Joomla 0.2.0, preuve de propriété, signal de mise à jour, état du site ([d4d14d3](https://github.com/Pathly-Monitoring/pathly-joomla/commit/d4d14d39b0d32f8b8d4ef5d7bfaf8889ea689c35))
+* paquet Pathly pour Joomla 4.4 et 5 ([b86da5e](https://github.com/Pathly-Monitoring/pathly-joomla/commit/b86da5ec3d7098d30ef494c0959c3dd857f46d47))
+
+
+### Bug Fixes
+
+* **ci:** YAML valide pour le contrôle des manifestes XML ([d0055fe](https://github.com/Pathly-Monitoring/pathly-joomla/commit/d0055fea1de6b482c499878545a576a9b5a88b70))
+* le port compte pour retrouver le Ping et le Flow d'un site ([5ca49a2](https://github.com/Pathly-Monitoring/pathly-joomla/commit/5ca49a29c2ab79f94d0e62b7df4f81a76afa8146))
+
 ## 0.2.0 (2026-12-22)
 
 ### Évolutions

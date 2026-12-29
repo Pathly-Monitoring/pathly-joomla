@@ -10,7 +10,7 @@
     <authorUrl>https://pathlyhq.com</authorUrl>
     <packager>Pathly</packager>
     <packagerurl>https://pathlyhq.com</packagerurl>
-    <version>0.2.0</version><!-- x-release-please-version -->
+    <version>0.3.0</version><!-- x-release-please-version -->
     <description>PKG_PATHLY_XML_DESCRIPTION</description>
     <scriptfile>script.php</scriptfile>
     <blockChildUninstall>true</blockChildUninstall>
