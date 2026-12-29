@@ -3,14 +3,14 @@
 <updates>
     <update>
         <name>Pathly</name>
-        <description>Pathly for Joomla: Ping, Flow prepared by Lumi, replay after updates.</description>
+        <description>Pathly for Joomla: Ping, Flow prepared by Pathly, replay after updates.</description>
         <element>pkg_pathly</element>
         <type>package</type>
         <client>site</client>
-        <version>0.1.0</version><!-- x-release-please-version -->
+        <version>0.2.0</version><!-- x-release-please-version -->
         <infourl title="Pathly">https://github.com/Pathly-Monitoring/pathly-joomla/releases</infourl>
         <downloads>
-            <downloadurl type="full" format="zip">https://github.com/Pathly-Monitoring/pathly-joomla/releases/download/v0.1.0/pkg_pathly-0.1.0.zip</downloadurl><!-- x-release-please-version -->
+            <downloadurl type="full" format="zip">https://github.com/Pathly-Monitoring/pathly-joomla/releases/download/v0.2.0/pkg_pathly-0.2.0.zip</downloadurl><!-- x-release-please-version -->
         </downloads>
         <maintainer>Pathly</maintainer>
         <maintainerurl>https://pathlyhq.com</maintainerurl>

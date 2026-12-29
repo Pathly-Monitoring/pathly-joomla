@@ -158,6 +158,17 @@ final class JoomlaPlatformTest extends TestCase
         $this->assertFalse($p->canConfigure());
     }
 
+    public function testSiteHostAndHeadMeta(): void
+    {
+        $p = new JoomlaPlatform();
+        $this->assertSame('www.example.test', $p->siteHost());
+        $this->assertFalse($p->isSite());
+        $this->app->client = 'site';
+        $this->assertTrue($p->isSite());
+        $p->addHeadMeta('pathly-verification', 'tok');
+        $this->assertSame(['pathly-verification' => 'tok'], $this->app->getDocument()->meta);
+    }
+
     public function testNotifyAndRedirect(): void
     {
         $p = new JoomlaPlatform();
@@ -169,5 +180,11 @@ final class JoomlaPlatformTest extends TestCase
         $this->assertSame([['message', 'K1|Studio'], ['warning', 'K2'], ['info', 'K3']], $this->app->messages);
         $p->redirect('index.php');
         $this->assertSame(['index.php'], $this->app->redirects);
+    }
+
+    public function testSiteHostIsEmptyWhenTheRootHasNoHost(): void
+    {
+        Uri::$root = '/';
+        $this->assertSame('', (new JoomlaPlatform())->siteHost());
     }
 }

@@ -12,6 +12,7 @@ cd "$(dirname "$0")"
 COMPOSE="docker compose -f docker-compose.yml"
 SITE="http://localhost:8891"
 KEY="sp_integration_test_key_0123456789"
+SPACE_KEY="sp_space_integration_key_0123456789"
 JAR="$(mktemp)"
 HTML="$(mktemp)"
 FAILED=0
@@ -82,9 +83,12 @@ EID=$(sql "SELECT extension_id FROM ${P}extensions WHERE element = 'pathly' AND 
 FORM="jform[enabled]=1&jform[access]=1&jform[ordering]=0&jform[note]=&jform[folder]=system&jform[element]=pathly&task=plugin.save"
 page "$SITE/administrator/index.php?option=com_plugins&task=plugin.edit&extension_id=$EID"
 post "jform[params][api_key]=$KEY&jform[params][badge]=1&$FORM&$(token)=1" "$SITE/administrator/index.php?option=com_plugins&view=plugin&layout=edit&extension_id=$EID"
+check "ownership proof asked on the route of the site" has '"method":"GET","path":"/v1/sites/localhost/ownership-proof"'
+curl -fsS "$SITE/" -o "$HTML"
+check "verification tag in the head of the real home page" page_has 'name="pathly-verification" content="mockTokenAbcDef0123456789"'
 check "key checked" has '"method":"GET","path":"/v1/account"'
 check "key sent in the header, every time" is "$(count '"auth":false')" "0"
-check "Ping created on the site" has '"body":{"name":"Ping · localhost","type":"http","url":"http://localhost:8891","intervalSec":300,"tags":["joomla"]}'
+check "Ping created on the site" has '"body":{"name":"Ping · localhost:8891","type":"http","url":"http://localhost:8891","intervalSec":300,"tags":["joomla"]}'
 check "versions of Joomla and of the module in the User-Agent" sh -c "curl -fsS http://localhost:8892/_requests | grep -qE '\"agent\":\"pathly-joomla/[0-9.]+ Joomla/[0-9.]+\"'"
 check "status page published for the badge" is "$(count '"path":"/v1/status-pages"')" "1"
 check "state saved" is "$(sql "SELECT JSON_VALUE(custom_data, '$.ping_id') FROM ${P}extensions WHERE extension_id = $EID")" "ping-it"
@@ -93,6 +97,13 @@ check "key never written back into the page" page_lacks "$KEY"
 post "jform[params][api_key]=&jform[params][badge]=1&$FORM&$(token)=1" "$SITE/administrator/index.php?option=com_plugins&view=plugin&layout=edit&extension_id=$EID"
 check "empty field keeps the key" is "$(sql "SELECT JSON_VALUE(params, '$.api_key') FROM ${P}extensions WHERE extension_id = $EID")" "$KEY"
 check "no duplicate Ping on the second save" is "$(count '"method":"POST","path":"/v1/scenarios",')" "1"
+
+echo "3b. A key limited to one Space: the proposals answer 404, no warning"
+post "jform[params][api_key]=$SPACE_KEY&jform[params][badge]=1&$FORM&$(token)=1" "$SITE/administrator/index.php?option=com_plugins&view=plugin&layout=edit&extension_id=$EID"
+page "$SITE/administrator/index.php"
+check "proposals asked, answer 404" has '"path":"/v1/sites/localhost/proposals"'
+check "no alert in the box with a Space key" sh -c "! sed -n '/class=\"mod-pathly/,\$p' '$HTML' | grep -q 'class=\"alert'"
+post "jform[params][api_key]=$KEY&jform[params][badge]=1&$FORM&$(token)=1" "$SITE/administrator/index.php?option=com_plugins&view=plugin&layout=edit&extension_id=$EID"
 
 echo "4. Lumi"
 reset_mock

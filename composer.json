@@ -1,6 +1,6 @@
 {
     "name": "pathly/pathly-joomla",
-    "description": "Pathly for Joomla 4 and 5: a Ping on the site, a Flow prepared by Lumi, replayed after every update.",
+    "description": "Pathly for Joomla 4 and 5: a Ping on the site, a Flow prepared by Pathly, replayed after every update.",
     "type": "project",
     "license": "GPL-2.0-or-later",
     "homepage": "https://pathlyhq.com",

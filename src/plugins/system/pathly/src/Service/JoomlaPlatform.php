@@ -149,6 +149,23 @@ final class JoomlaPlatform implements Platform
         }
     }
 
+    public function siteHost(): string
+    {
+        $host = parse_url($this->siteUrl(), PHP_URL_HOST);
+
+        return \is_string($host) ? strtolower($host) : '';
+    }
+
+    public function isSite(): bool
+    {
+        return (bool) Factory::getApplication()->isClient('site');
+    }
+
+    public function addHeadMeta(string $name, string $content): void
+    {
+        Factory::getApplication()->getDocument()->setMetaData($name, $content);
+    }
+
     public function isAdministrator(): bool
     {
         return (bool) Factory::getApplication()->isClient('administrator');
