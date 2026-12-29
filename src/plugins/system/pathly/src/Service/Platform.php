@@ -17,6 +17,15 @@ namespace Pathly\Plugin\System\Pathly\Service;
  */
 interface Platform
 {
+    /** Domain of the site, lower case, without port (`example.com`), or ''. */
+    public function siteHost(): string;
+
+    /** Whether the request is a page of the public site. */
+    public function isSite(): bool;
+
+    /** Adds a `<meta name content>` tag to the head of the page. */
+    public function addHeadMeta(string $name, string $content): void;
+
     /** Home page of the site, without a trailing slash. */
     public function siteUrl(): string;
 
@@ -40,7 +49,7 @@ interface Platform
     public function saveSettings(string $apiKey, bool $badge): void;
 
     /**
-     * State kept by the extension (Ping, Flow, Lumi trial, badge).
+     * State kept by the extension (Ping, Flow, the agent trial, badge).
      *
      * @return array<string, mixed>
      */

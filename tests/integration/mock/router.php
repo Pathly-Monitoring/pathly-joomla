@@ -8,6 +8,8 @@
  */
 
 const KEY = 'sp_integration_test_key_0123456789';
+// A key limited to one Space: same answers, except the proposals of a site (404).
+const SPACE_KEY = 'sp_space_integration_key_0123456789';
 const LOG = '/tmp/pathly-mock-requests.jsonl';
 const BASE = 'http://mock:8080';
 
@@ -93,13 +95,23 @@ file_put_contents(LOG, json_encode([
     'body'   => json_decode($body, true),
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND);
 
-if ($auth !== 'Bearer ' . KEY) {
+if ($auth !== 'Bearer ' . KEY && $auth !== 'Bearer ' . SPACE_KEY) {
     answer(401, ['error' => 'Clé inconnue']);
     return;
 }
 
 $route = $method . ' ' . $path;
 switch (true) {
+    case (bool) preg_match('#^GET /v1/sites/([^/]+)/ownership-proof$#', $route, $site):
+        answer(200, ['site' => $site[1], 'verified' => false, 'metaTag' => '<meta name="pathly-verification" content="mockTokenAbcDef0123456789">', 'metaValue' => 'mockTokenAbcDef0123456789', 'instructions' => []]);
+        break;
+    case (bool) preg_match('#^GET /v1/sites/([^/]+)/proposals$#', $route, $site):
+        if ($auth === 'Bearer ' . SPACE_KEY) {
+            answer(404, ['error' => 'Ressource introuvable']);
+        } else {
+            answer(200, ['site' => $site[1], 'proposals' => [], 'items' => []]);
+        }
+        break;
     case $route === 'GET /v1/account':
         answer(200, [
             'organization' => ['id' => 'org', 'name' => 'Studio Test'],

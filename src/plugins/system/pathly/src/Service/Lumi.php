@@ -15,9 +15,9 @@ use Pathly\Plugin\System\Pathly\Api\Client;
 \defined('_JEXEC') or die;
 
 /**
- * Lumi, the Pathly Flow assistant, prepares the Flow of the site. Lumi
+ * The agent, the Pathly Flow assistant, prepares the Flow of the site. the agent
  * recognises Joomla (contact form and login templates). For a VirtueMart or
- * HikaShop store there is no cart template: Lumi then hands over to its AI.
+ * HikaShop store there is no cart template: the agent then hands over to its AI.
  * Every proposal is replayed once before it is shown, and the administrator
  * saves the one to keep.
  */
@@ -26,7 +26,7 @@ final class Lumi
     /** Trial states that are still running. */
     public const PENDING = ['waiting', 'exploring', 'queued', 'replaying'];
 
-    /** Store components Lumi has no cart template for. */
+    /** Store components the agent has no cart template for. */
     public const STORES = ['com_virtuemart' => 'VirtueMart', 'com_hikashop' => 'HikaShop'];
 
     /** @var Platform */
@@ -54,7 +54,7 @@ final class Lumi
     }
 
     /**
-     * Asks Lumi to look at the site.
+     * Asks the agent to look at the site.
      *
      * @return list<array{level: string, key: string, args: list<scalar>}>
      */
@@ -177,7 +177,7 @@ final class Lumi
     }
 
     /**
-     * Message when Lumi cannot start (`reason` of the detection).
+     * Message when the agent cannot start (`reason` of the detection).
      *
      * @return array{level: string, key: string, args: list<scalar>}
      */

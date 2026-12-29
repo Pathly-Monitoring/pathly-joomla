@@ -1,11 +1,11 @@
 # Pathly pour Joomla
 
-_Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if the services behind it hold._
+_Pathly tests your site like a visitor and tells you when something breaks._
 
 Ce paquet relie un site Joomla 4.4 ou 5 à [Pathly](https://pathlyhq.com?utm_source=github&utm_campaign=pathly-joomla). English version: [README.md](README.md).
 
 - **Ping** sur la page d'accueil du site, créé dès que la clé d'API est enregistrée. Si un Ping surveille déjà la même adresse, le paquet s'y rattache, sans doublon.
-- **Flow préparé par Lumi**, l'assistant Flow de Pathly. Lumi reconnaît Joomla et a des modèles pour le formulaire de contact et la connexion. Chaque Flow proposé est rejoué une fois avant de vous être montré, et vous choisissez celui à garder en un clic.
+- **Flow préparé par Pathly, l'agent IA de test** (7, 19 ou 49 € HT par mois et par scénario, essai de 14 jours). L'agent reconnaît Joomla et a des modèles pour le formulaire de contact et la connexion. Chaque Flow proposé est rejoué une fois avant de vous être montré, et vous choisissez celui à garder en un clic.
 - **Rejeu après une mise à jour** : quand Joomla ou une extension est mis à jour (ou qu'une version plus récente est installée à la main), Pathly relance le Flow, une seule fois, à la fin de la mise à jour.
 - **Encart du tableau de bord** de l'administration : état du Ping et du Flow, date et capture du dernier échec, offre et quotas, liens vers Pathly.
 - **Badge de disponibilité** pour les articles (`{pathly-badge}`), **éteint par défaut**.
@@ -13,7 +13,7 @@ Ce paquet relie un site Joomla 4.4 ou 5 à [Pathly](https://pathlyhq.com?utm_sou
 ## Prérequis
 
 - Joomla 4.4 (PHP 7.4 ou plus) ou Joomla 5 (PHP 8.1 ou plus).
-- Un compte Pathly. L'offre Solo est gratuite, sans limite de durée : [créer un compte](https://pathlyhq.com/fr/login?mode=signup&ref=joomla&utm_source=joomla&utm_medium=module).
+- Un compte Pathly. L'essai de 14 jours est sans carte : [créer un compte](https://pathlyhq.com/fr/login?mode=signup&ref=joomla&utm_source=joomla&utm_medium=module).
 - Un site joignable depuis Internet. Un site hors ligne, protégé par un mot de passe ou sur une adresse locale ne peut pas être surveillé.
 
 ## Installer
@@ -27,17 +27,17 @@ Le paquet installe trois extensions : le plugin **Système - Pathly**, le plugin
 
 1. Dans Pathly, **Réglages** : créez une clé d'API. Préférez une clé limitée à un Espace, avec ces portées : `org:read`, `scenarios:read`, `scenarios:write`, `runs:read`, `runs:trigger`, `assistant:run`, `assistant:save`, `status:read`, `status:write`.
 2. Dans Joomla, **Système → Plugins → Système - Pathly** : collez la clé et enregistrez. La clé est vérifiée et le Ping est créé.
-3. Sur le tableau de bord, l'encart Pathly propose **Préparer le Flow avec Lumi**. Actualisez au bout d'une minute, puis enregistrez le Flow à surveiller.
+3. Sur le tableau de bord, l'encart Pathly propose **Préparer le Flow avec l'agent**. Actualisez au bout d'une minute, puis enregistrez le Flow à surveiller.
 
 La clé n'est plus jamais affichée après l'enregistrement. Laissez le champ vide pour la garder, ou utilisez **Déconnecter** dans l'encart pour la retirer du site.
 
 ### Boutiques (VirtueMart, HikaShop)
 
-Lumi n'a pas de modèle de panier pour VirtueMart ni pour HikaShop. Sur une telle boutique, Lumi passe à son IA pour le panier : une IA en UE (Vertex AI, europe-west1) lit la structure et le texte de la page, jamais les captures, sans entraînement. Vous validez toujours le Flow avant de l'enregistrer.
+L'agent n'a pas de modèle de panier pour VirtueMart ni pour HikaShop. Sur une telle boutique, il passe à son IA pour le panier : une IA en UE (Vertex AI, europe-west1) lit la structure et le texte de la page, jamais les captures, sans entraînement. Vous validez toujours le Flow avant de l'enregistrer.
 
 ### Paniers de test
 
-Un Flow parcourt votre site comme un visiteur. Un Flow de panier ajoute un produit au panier et s'arrête à la page de paiement. Un Flow de contact remplit le formulaire et s'arrête avant l'envoi. Lumi ne paie rien, n'envoie aucun formulaire et ne saisit que des valeurs de test. Un panier laissé par un Flow peut tout de même déclencher une relance de panier abandonné dans votre boutique : excluez ces sessions de test de vos relances si besoin.
+Un Flow parcourt votre site comme un visiteur. Un Flow de panier ajoute un produit au panier et s'arrête à la page de paiement. Un Flow de contact remplit le formulaire et s'arrête avant l'envoi. L'agent ne paie rien, n'envoie aucun formulaire et ne saisit que des valeurs de test. Un panier laissé par un Flow peut tout de même déclencher une relance de panier abandonné dans votre boutique : excluez ces sessions de test de vos relances si besoin.
 
 ## Rejeu après une mise à jour
 
@@ -64,3 +64,10 @@ Voir la section « Development » du [README.md](README.md) : mêmes commandes.
 ## Licence
 
 GPL-2.0-or-later. Voir [LICENSE](LICENSE).
+
+## V7
+
+- **Preuve de propriété en 1 clic** : à l'enregistrement de la clé, le plugin système pose `<meta name="pathly-verification">` dans le head des pages publiques (`GET /v1/sites/{site}/ownership-proof`).
+- **Encart du tableau de bord** : « Tout va bien » ou « 1 problème sur votre panier », tests réussis et propositions (`GET /v1/sites/{site}/proposals`).
+- **Signal « J'ai mis à jour »** : automatique après une mise à jour d'extension ou de Joomla, et bouton « Je viens de mettre à jour mon site » (`POST /v1/sites/{site}/deployed`).
+- **Langues** : en-GB, fr-FR, es-ES, de-DE, it-IT et pt-BR. `tests/Unit/LanguagesTest.php` échoue si une clé manque.

@@ -150,6 +150,56 @@ final class Client
         );
     }
 
+    /**
+     * `GET /v1/sites/{site}/ownership-proof`: the tag Pathly wants in the head of the home page.
+     *
+     * @throws \InvalidArgumentException When the domain is not a domain.
+     */
+    public function ownershipProof(string $site): array
+    {
+        return $this->call('GET', '/v1/sites/' . self::site($site) . '/ownership-proof');
+    }
+
+    /**
+     * `POST /v1/sites/{site}/deployed`: "I updated", Pathly replays the tests and compares.
+     *
+     * @param string $reason `update_extension`, `update_core` or `manual`.
+     */
+    public function deployed(string $site, string $reason): array
+    {
+        return $this->call(
+            'POST',
+            '/v1/sites/' . self::site($site) . '/deployed',
+            ['url' => 'https://' . strtolower($site), 'source' => 'joomla', 'reason' => $reason]
+        );
+    }
+
+    /** `GET /v1/sites/{site}/proposals`: scenarios Pathly proposes for the site. */
+    public function proposals(string $site): array
+    {
+        return $this->call('GET', '/v1/sites/' . self::site($site) . '/proposals');
+    }
+
+    /** `GET /v1/sites/{site}/status`: all good, or what fails. */
+    public function siteStatus(string $site): array
+    {
+        return $this->call('GET', '/v1/sites/' . self::site($site) . '/status');
+    }
+
+    /**
+     * Domain checked before it enters a path.
+     *
+     * @throws \InvalidArgumentException
+     */
+    private static function site(string $site): string
+    {
+        if (preg_match('/^[a-z0-9]([a-z0-9.-]{0,251}[a-z0-9])?$/i', $site) !== 1) {
+            throw new \InvalidArgumentException('Invalid site domain.');
+        }
+
+        return rawurlencode(strtolower($site));
+    }
+
     /** `POST /v1/status-pages` (status:write): creates the page, or returns the existing one. */
     public function createStatusPage(array $body): array
     {

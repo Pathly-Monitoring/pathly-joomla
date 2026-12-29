@@ -68,6 +68,7 @@ final class Replay
         if ($id === '') {
             return [Notices::make('warning', 'NOT_CONNECTED')];
         }
+        $this->signal($reason);
         $state = $this->platform->state();
         try {
             $this->client->runScenario($id);
@@ -83,6 +84,30 @@ final class Replay
         $this->platform->saveState($state);
 
         return [Notices::make('success', 'REPLAY_QUEUED')];
+    }
+
+    /**
+     * Tells Pathly the site changed ("I updated"). A route not deployed yet
+     * (404) or any refusal is not an error for the administrator: the replay
+     * of the Flow goes on.
+     *
+     * @param string $reason `extension`, `core` or `manual`.
+     */
+    private function signal(string $reason): void
+    {
+        $host = $this->platform->siteHost();
+        if ($host === '') {
+            return;
+        }
+        $reasons = ['extension' => 'update_extension', 'core' => 'update_core'];
+        try {
+            $this->client->deployed($host, $reasons[$reason] ?? 'manual');
+        } catch (ApiException $e) {
+            return;
+        }
+        $state                    = $this->platform->state();
+        $state['last_deploy_at']  = $this->platform->now();
+        $this->platform->saveState($state);
     }
 
     /** Scenario to replay: the Flow, else the Ping, else ''. */
